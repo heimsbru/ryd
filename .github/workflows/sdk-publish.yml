@@ -117,14 +117,11 @@ jobs:
           path: sdk/jvm/build/native/macos-aarch64
       - name: Generate Kotlin bindings with uniffi-bindgen
         run: |
-          if ! command -v zstd >/dev/null 2>&1; then
-            sudo apt-get update && sudo apt-get install -y zstd
-          fi
-          zstd -d -f sdk/jvm/build/native/linux-x86_64/libryd_sdk.so.zst -o "$RUNNER_TEMP/libryd_sdk.so"
           mkdir -p sdk/jvm/src/generated/kotlin
-          cargo run --locked -p ryd-sdk --bin uniffi-bindgen -- \
+          cargo build --locked -p ryd-sdk --lib --bin uniffi-bindgen
+          ./target/debug/uniffi-bindgen \
             generate \
-            --library "$RUNNER_TEMP/libryd_sdk.so" \
+            --library target/debug/libryd_sdk.so \
             --language kotlin \
             --out-dir sdk/jvm/src/generated/kotlin
       - name: Determine SDK version
