@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   sdk_version = "0.1.0" if sdk_version.empty?
 
   spec.name = "ryd-sdk"
-  spec.version = sdk_version
+  spec.version = sdk_version.downcase.tr("-", ".")
   spec.authors = ["ryd contributors"]
   spec.summary = "UniFFI-backed embedded Kubernetes cluster SDK for Ruby"
   spec.description = "Embeds an in-process Kubernetes control plane (or full OCI node) in Ruby applications via UniFFI and FFI."
