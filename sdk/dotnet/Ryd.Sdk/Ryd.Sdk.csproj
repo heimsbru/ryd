@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>Ryd.Sdk</PackageId>
+    <Version Condition="'$(SdkVersion)' != ''">$(SdkVersion)</Version>
+    <Version Condition="'$(SdkVersion)' == ''">0.1.0-SNAPSHOT</Version>
+    <Authors>heimsbru</Authors>
+    <Description>.NET SDK for the ryd embedded Kubernetes cluster.</Description>
+    <PackageLicenseExpression>ISC</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/heimsbru/ryd</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/heimsbru/ryd</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ZstdSharp.Port" Version="0.8.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <!-- Stage compressed native libraries into build outputs for local/CI tests without packing them into Ryd.Sdk. -->
+    <None Include="../runtimes/**/*"
+          Condition="Exists('../runtimes')"
+          Link="runtimes/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Pack="false" />
+  </ItemGroup>
+
+</Project>

@@ -18,3 +18,9 @@ __pycache__/
 # Local secrets
 .env.secret
 .env.*.secret
+
+# .NET SDK build & native staging outputs
+sdk/dotnet/**/bin/
+sdk/dotnet/**/obj/
+sdk/dotnet/runtimes/
+sdk/dotnet/nupkgs/
