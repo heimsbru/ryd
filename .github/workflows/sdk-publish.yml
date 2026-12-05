@@ -203,7 +203,7 @@ jobs:
       - name: Push NuGet packages to GitHub Packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
+        run: | # zizmor: ignore[use-trusted-publishing] GitHub Packages NuGet uses GITHUB_TOKEN
           dotnet nuget push "sdk/dotnet/nupkgs/*.nupkg" \
             --source "https://nuget.pkg.github.com/heimsbru/index.json" \
             --api-key "$GITHUB_TOKEN" \
