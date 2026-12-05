@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>Ryd.Sdk.runtime.linux-arm64</PackageId>
+    <Version Condition="'$(SdkVersion)' != ''">$(SdkVersion)</Version>
+    <Version Condition="'$(SdkVersion)' == ''">0.1.0-SNAPSHOT</Version>
+    <Authors>heimsbru</Authors>
+    <Description>Linux ARM64 native runtime for Ryd.Sdk (zstd-compressed).</Description>
+    <PackageLicenseExpression>ISC</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/heimsbru/ryd</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../runtimes/linux-arm64/native/*"
+          Condition="Exists('../runtimes/linux-arm64/native')"
+          Pack="true"
+          PackagePath="runtimes/linux-arm64/native/" />
+  </ItemGroup>
+
+</Project>

@@ -2,6 +2,7 @@
 // extern/unsafe glue that bridges Rust types across the C ABI.
 #![allow(unsafe_code)]
 
+pub mod c_abi;
 mod full_node;
 
 use std::net::{IpAddr, SocketAddr, TcpListener};
