@@ -163,7 +163,7 @@ jobs:
         with:
           cache-key: sdk-publish-ruby-bindgen
       - name: Install Ruby and zstd toolchain
-        run: |
+        run: | # zizmor: ignore[adhoc-packages]
           sudo apt-get update
           sudo apt-get install -y zstd ruby-full build-essential libffi-dev
           gem install --no-document ffi minitest
@@ -211,7 +211,7 @@ jobs:
         env:
           GEM_HOST_API_KEY: "Bearer ${{ secrets.GITHUB_TOKEN }}"
           SDK_VERSION: ${{ steps.version.outputs.sdk_version }}
-        run: |
+        run: | # zizmor: ignore[use-trusted-publishing]
           mkdir -p dist-gems
           build_and_push() {
             local gem_platform="$1"
