@@ -5,7 +5,7 @@ An in-process Linux `oci-cri` adapter for ryd's supervisor. The existing
 macOS VM runtime is hosted separately by `rydctl`, not linked into `ryd`.
 
 The runtime is the `cri` module of the published
-[`oci-lib`](https://crates.io/crates/oci-lib) crate, pinned to `=0.1.19`.
+[`oci-lib`](https://crates.io/crates/oci-lib) crate, pinned to `=0.1.20`.
 `rydctl` also enables its `vm` feature, which embeds the macOS guest
 from the matching `heimsbru/oci-lib` GitHub release.
 

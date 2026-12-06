@@ -30,7 +30,7 @@ export interface ArchTargetSpec {
 const NPM_ROOT = resolve(import.meta.dirname, "../..");
 const REPO_ROOT = resolve(NPM_ROOT, "../..");
 
-export const OCI_LIB_VERSION = "v0.1.15";
+export const OCI_LIB_VERSION = "v0.1.20";
 export const MAX_OCI_CRI_ARCHIVE_BYTES = 64 * 1024 * 1024;
 export const MAX_OCI_CRI_BINARY_BYTES = 128 * 1024 * 1024;
 export const ALLOWED_OCI_LIB_RELEASE_PREFIX =
