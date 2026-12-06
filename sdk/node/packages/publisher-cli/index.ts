@@ -66,11 +66,11 @@ export const OCI_CRI_RELEASES: Readonly<
 > = {
   amd64: {
     url: `https://github.com/heimsbru/oci-lib/releases/download/${OCI_LIB_VERSION}/oci-cri-${OCI_LIB_VERSION}-x86_64-unknown-linux-gnu.tar.gz`,
-    sha256: "f32f1e094046e5739aac91ad445b7c7e2ebdb376ebee2a7254d3d6c4941958b5",
+    sha256: "458486c1d4cc94e62b6fe23ff6a54b3841d8089533000e076a44372c58bdb7a6",
   },
   arm64: {
     url: `https://github.com/heimsbru/oci-lib/releases/download/${OCI_LIB_VERSION}/oci-cri-${OCI_LIB_VERSION}-aarch64-unknown-linux-gnu.tar.gz`,
-    sha256: "789dcb034eef0e2a2e75f4c4cf6659894db112040050da157a9b11532c88979c",
+    sha256: "de7e36ae86d73c9887f62e0943d7b6f905058297698d261215b178b625a1b81d",
   },
 };
 
