@@ -3,7 +3,7 @@
 set -eu
 
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-root=$(CDPATH= cd -- "$here/.." && pwd)
+root=$(CDPATH= cd -- "$here/../.." && pwd)
 
 case "$(uname -m)" in
     arm64|aarch64) target=aarch64-unknown-linux-musl ;;
@@ -69,9 +69,9 @@ chmod +x "$root/dist/ryd" "$root/dist/rydctl"
 
 case "$engine" in
     *podman*)
-        exec "$engine" build --ignorefile "$root/container/.dockerignore" -t "$image" -f "$root/container/Dockerfile" "$root"
+        exec "$engine" build --ignorefile "$root/crates/ryd-container/.dockerignore" -t "$image" -f "$root/crates/ryd-container/Dockerfile" "$root"
         ;;
     *)
-        exec "$engine" build -t "$image" -f "$root/container/Dockerfile" "$root"
+        exec "$engine" build -t "$image" -f "$root/crates/ryd-container/Dockerfile" "$root"
         ;;
 esac

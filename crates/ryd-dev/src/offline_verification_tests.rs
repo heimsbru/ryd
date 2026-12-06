@@ -10,7 +10,7 @@ fn copy(engine: &Path, source: &Path, destination: &Path, mode: &str) -> Output 
             "source \"$1\"; engine=$2; name=test-node; copy_into_node \"$3\" \"$4\" \"$5\"",
             "copy-test",
         ])
-        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../container/offline-helpers.sh"))
+        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../ryd-container/offline-helpers.sh"))
         .args([engine, source, destination])
         .arg(mode)
         .output()
@@ -93,7 +93,7 @@ fn offline_job_extraction_accepts_the_bundle_builders_dot_prefixed_members() {
             "source \"$1\"; extract_install_job \"$2\" \"$3\"",
             "extract-test",
         ])
-        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../container/offline-helpers.sh"))
+        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../ryd-container/offline-helpers.sh"))
         .arg(&archive)
         .arg(&output)
         .output()

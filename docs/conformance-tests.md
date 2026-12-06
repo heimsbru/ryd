@@ -76,7 +76,7 @@ the official Kubernetes suite.
 Local-path storage is in-process. Storage probes should verify PVC binding and
 persistence without any `app=local-path-provisioner` Pod. For a network-isolated
 run, preload the workload image separately; storage itself needs no images.
-`container/verify-offline.sh` exercises Delete reclaim and restart persistence.
+`crates/ryd-container/verify-offline.sh` exercises Delete reclaim and restart persistence.
 
 ## Upstream catalog printer
 

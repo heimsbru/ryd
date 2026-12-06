@@ -1,10 +1,10 @@
 # ryd runtime image. The binary is built on the host so a code change
-# does not recompile inside Podman. See container/dev-image.sh.
+# does not recompile inside Podman. See crates/ryd-container/dev-image.sh.
 #
-#   container/dev-image.sh
+#   crates/ryd-container/dev-image.sh
 #
 # A machine with no Rust toolchain can still compile in the image:
-#   podman build --ignorefile container/.dockerignore -f container/Dockerfile.source -t ryd .
+#   podman build --ignorefile crates/ryd-container/.dockerignore -f crates/ryd-container/Dockerfile.source -t ryd .
 #
 # Run:
 #   podman run -d --privileged \
@@ -32,14 +32,14 @@
 FROM golang:1.27.2-alpine AS containerd
 RUN apk add --no-cache make git curl patch
 WORKDIR /src
-COPY container/wasip3/build-containerd.sh container/wasip3/containerd.patch /build/
+COPY crates/ryd-container/wasip3/build-containerd.sh crates/ryd-container/wasip3/containerd.patch /build/
 RUN sh /build/build-containerd.sh
 
 FROM rust:1.97.1-alpine AS wasip3
 RUN apk add --no-cache build-base clang-dev llvm-dev cmake pkgconf \
     libseccomp-dev libseccomp-static protobuf-dev git perl linux-headers curl
 WORKDIR /src
-COPY container/wasip3/build.sh container/wasip3/runwasi.patch /build/
+COPY crates/ryd-container/wasip3/build.sh crates/ryd-container/wasip3/runwasi.patch /build/
 RUN sh /build/build.sh
 
 FROM alpine:3.22
@@ -76,7 +76,7 @@ COPY --chmod=755 dist/rydctl /usr/local/bin/rydctl
 COPY --from=wasip3 /out/containerd-shim-wasmtime-v1 /usr/local/bin/containerd-shim-wasmtime-v1
 COPY --from=containerd /out/ /usr/local/bin/
 
-COPY --chmod=755 container/entrypoint.sh /usr/local/bin/ryd-entrypoint
+COPY --chmod=755 crates/ryd-container/entrypoint.sh /usr/local/bin/ryd-entrypoint
 
 VOLUME ["/var/lib/ryd"]
 

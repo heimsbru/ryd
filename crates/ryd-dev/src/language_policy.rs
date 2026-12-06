@@ -182,7 +182,7 @@ mod tests {
     fn rejects_sources_packaging_inline_scripts_and_rust_shellouts() -> Result<()> {
         for name in [
             "driver.py",
-            "container/wasip3/smoke.py",
+            "crates/ryd-container/wasip3/smoke.py",
             "types.pyi",
             "pyproject.toml",
             "uv.lock",

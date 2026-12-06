@@ -166,14 +166,14 @@ jobs:
           tar -xzOf "$bundle" ./images/ryd.tar.gz | docker load
       - name: Install the candidate node and shim over the offline runtime image
         run: |
-          docker build -f container/wasip3/Dockerfile --target wasip3 -t activation-shim:ci .
+          docker build -f crates/ryd-container/wasip3/Dockerfile --target wasip3 -t activation-shim:ci .
           docker build -t activation-node:ci -f - node-binaries <<'DOCKERFILE'
           FROM ghcr.io/heimsbru/ryd:v0.1.8
           COPY --from=activation-shim:ci /out/containerd-shim-wasmtime-v1 /usr/local/bin/
           COPY --chmod=755 ryd rydctl /usr/local/bin/
           DOCKERFILE
       - name: Exercise cold starts, streaming, draining and failed-start recovery
-        working-directory: container/wasip3/scale-to-zero
+        working-directory: crates/ryd-container/wasip3/scale-to-zero
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends musl-tools

@@ -3956,6 +3956,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "ryd-container"
+version = "0.1.0"
+
+[[package]]
 name = "ryd-containerd"
 version = "0.1.0"
 dependencies = [

@@ -20,7 +20,7 @@ use ryd_supervisor::{
 pub(crate) const EMBEDDED_OCI_REGISTRY_OCI_TAR_GZ: &[u8] =
     include_bytes!("../assets/ryd-oci-registry-oci.tar.gz");
 
-/// Image reference matching `container/wasip3/oci-registry/oci-registry.yaml`.
+/// Image reference matching `crates/ryd-container/wasip3/oci-registry/oci-registry.yaml`.
 pub(crate) const OCI_REGISTRY_IMAGE: &str = "localhost/ryd-oci-registry:dev";
 
 const COMPONENT_ID: &str = "oci-registry";

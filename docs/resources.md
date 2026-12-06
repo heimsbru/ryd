@@ -6,9 +6,9 @@
 * [Configuration layer](../crates/ryd-config/README.md)
 * [Management CLI and offline bundles](../crates/rydctl/README.md)
 * [Asset catalog and release matrix](../crates/ryd-assets/CATALOG.md)
-* [WASI 0.3 runtime and embedded OCI registry](../container/wasip3/README.md)
-* [In-cluster oci-registry component](../container/wasip3/oci-registry/README.md)
-* [Container runtime image](../container/Dockerfile)
+* [WASI 0.3 runtime and embedded OCI registry](../crates/ryd-container/wasip3/README.md)
+* [In-cluster oci-registry component](../crates/ryd-container/wasip3/oci-registry/README.md)
+* [Container runtime image](../crates/ryd-container/Dockerfile)
 * [Makefile targets](../Makefile)
 * [CI workflow](../.github/workflows/ci.yml)
 

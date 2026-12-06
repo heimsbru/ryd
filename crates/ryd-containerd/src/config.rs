@@ -328,7 +328,7 @@ pub fn write_containerd_config_file(
         .parent()
         .is_some_and(wasip3_runtime_installed)
     {
-        toml_str.push_str(include_str!("../../../container/wasip3/containerd.toml"));
+        toml_str.push_str(include_str!("../../ryd-container/wasip3/containerd.toml"));
     }
 
     if let Some(parent) = paths.config_file.parent() {

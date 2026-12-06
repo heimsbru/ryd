@@ -41,7 +41,7 @@ Repository layout:
 | `crates/rydctl` | Management CLI |
 | `crates/ryd-*` | Component libraries |
 | `crates/ryd-dev` | Maintenance binaries (policy, bundles, security) |
-| `container/` | Runtime images and scripts |
+| `crates/ryd-container/` | Runtime images and scripts |
 
 Maintenance binaries live in `ryd-dev` and stay outside the node runtime dependency graph.
 Preserve existing fixtures and independent evidence when changing behavior.

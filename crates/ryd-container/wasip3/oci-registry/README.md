@@ -9,7 +9,7 @@ OCI Distribution `/v2/` server as an ordinary **`wasi:cli/run`** component.
 ## Native smoke
 
 ```sh
-cd container/wasip3/oci-registry
+cd crates/ryd-container/wasip3/oci-registry
 cargo test
 cargo run --release -- --bind 127.0.0.1:5000 --data /tmp/oci-reg
 curl -i http://127.0.0.1:5000/v2/
@@ -47,8 +47,8 @@ With a local native registry (or `kubectl port-forward svc/oci-registry 5000:500
 
 ```sh
 cargo build -p rydctl
-cargo build --release --manifest-path container/wasip3/oci-registry/Cargo.toml
-./container/wasip3/oci-registry/target/release/oci-registry-wasip3 \
+cargo build --release --manifest-path crates/ryd-container/wasip3/oci-registry/Cargo.toml
+./crates/ryd-container/wasip3/oci-registry/target/release/oci-registry-wasip3 \
   --bind 127.0.0.1:34567 --data /tmp/oci-reg &
 
 ./target/debug/rydctl wasm deploy /tmp/probe.wasm \

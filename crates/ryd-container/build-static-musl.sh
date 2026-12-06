@@ -6,7 +6,7 @@ set -eu
 target=${1:?usage: build-static-musl.sh <x86_64-unknown-linux-musl|aarch64-unknown-linux-musl>}
 
 here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
-root=$(CDPATH= cd -- "$here/.." && pwd)
+root=$(CDPATH= cd -- "$here/../.." && pwd)
 
 case "$target" in
     x86_64-unknown-linux-musl)

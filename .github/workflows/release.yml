@@ -53,7 +53,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends cmake clang libclang-dev xz-utils
           rustup target add ${{ matrix.addon_target }}
-          bash container/build-static-musl.sh "${{ matrix.addon_target }}"
+          bash crates/ryd-container/build-static-musl.sh "${{ matrix.addon_target }}"
       - name: Prepare pinned offline runtime and image assets
         run: |
           assets_dir="$RUNNER_TEMP/release-assets"
@@ -63,7 +63,7 @@ jobs:
       - name: Build the static WASI runtime and upstream containerd
         run: |
           docker build --platform "linux/$BUNDLE_ARCH" \
-            --file container/wasip3/Dockerfile --tag ryd-runtimes:build .
+            --file crates/ryd-container/wasip3/Dockerfile --tag ryd-runtimes:build .
           runtime_container=$(docker create ryd-runtimes:build /bin/ctr)
           docker cp "$runtime_container:/bin/." "$ASSETS_DIR/bin/"
           docker rm "$runtime_container"
@@ -71,9 +71,9 @@ jobs:
         run: |
           # Replace the old registry:2 service with the in-tree WASI/native
           # Distribution server. Same localhost:5000 contract for docker/crane.
-          cargo build --release --manifest-path container/wasip3/oci-registry/Cargo.toml
+          cargo build --release --manifest-path crates/ryd-container/wasip3/oci-registry/Cargo.toml
           mkdir -p "$RUNNER_TEMP/oci-registry-data"
-          ./container/wasip3/oci-registry/target/release/oci-registry-wasip3 \
+          ./crates/ryd-container/wasip3/oci-registry/target/release/oci-registry-wasip3 \
             --bind 127.0.0.1:5000 \
             --data "$RUNNER_TEMP/oci-registry-data" \
             >"$RUNNER_TEMP/oci-registry.log" 2>&1 &
@@ -95,10 +95,10 @@ jobs:
         run: |
           install -m 0755 "$BINARY_DIR/ryd" "$ASSETS_DIR/bin/ryd"
           install -m 0755 "$BINARY_DIR/rydctl" "$ASSETS_DIR/bin/rydctl"
-          install -m 0755 container/entrypoint.sh "$ASSETS_DIR/entrypoint.sh"
+          install -m 0755 crates/ryd-container/entrypoint.sh "$ASSETS_DIR/entrypoint.sh"
           local_image="localhost:5000/ryd:$RELEASE_VERSION"
           docker build --platform "linux/$BUNDLE_ARCH" \
-            --file container/Dockerfile.release --tag "$local_image" "$ASSETS_DIR"
+            --file crates/ryd-container/Dockerfile.release --tag "$local_image" "$ASSETS_DIR"
           docker push "$local_image"
           "$ASSETS_DIR/tools/crane" mutate --insecure --platform "linux/$BUNDLE_ARCH" \
             --tag "ghcr.io/heimsbru/ryd:$RELEASE_VERSION" \
@@ -152,7 +152,7 @@ jobs:
             "docker.io/library/busybox@$fixture_digest"
           gzip -n -c "$RUNNER_TEMP/workload.tar" > "$RUNNER_TEMP/workload.tar.gz"
           for mode in host container; do
-            bash container/verify-offline.sh "ghcr.io/heimsbru/ryd:$RELEASE_VERSION" \
+            bash crates/ryd-container/verify-offline.sh "ghcr.io/heimsbru/ryd:$RELEASE_VERSION" \
               "$PWD/dist" "$RELEASE_VERSION" "$BUNDLE_ARCH" "$BINARY_DIR/rydctl" "$kubectl" "$mode" "$RUNNER_TEMP/workload.tar.gz"
           done
       - name: Build and verify the slim GHCR container image
@@ -160,15 +160,15 @@ jobs:
           REPOSITORY: ${{ github.repository }}
         run: |
           ghcr_ctx="$RUNNER_TEMP/ghcr-context"
-          mkdir -p "$ghcr_ctx/dist" "$ghcr_ctx/container" ghcr-image
+          mkdir -p "$ghcr_ctx/dist" "$ghcr_ctx/crates/ryd-container" ghcr-image
           install -m 0755 "target/${{ matrix.addon_target }}/dist/ryd" "$ghcr_ctx/dist/ryd"
           install -m 0755 "target/${{ matrix.addon_target }}/dist/rydctl" "$ghcr_ctx/dist/rydctl"
-          install -m 0755 container/entrypoint.sh "$ghcr_ctx/container/entrypoint.sh"
-          cp container/Dockerfile "$ghcr_ctx/container/Dockerfile"
-          cp -R container/wasip3 "$ghcr_ctx/container/wasip3"
+          install -m 0755 crates/ryd-container/entrypoint.sh "$ghcr_ctx/crates/ryd-container/entrypoint.sh"
+          cp crates/ryd-container/Dockerfile "$ghcr_ctx/crates/ryd-container/Dockerfile"
+          cp -R crates/ryd-container/wasip3 "$ghcr_ctx/crates/ryd-container/wasip3"
           local_ghcr="localhost:5000/ryd-ghcr:$RELEASE_VERSION"
           docker build --platform "linux/$BUNDLE_ARCH" \
-            --file "$ghcr_ctx/container/Dockerfile" --tag "$local_ghcr" "$ghcr_ctx"
+            --file "$ghcr_ctx/crates/ryd-container/Dockerfile" --tag "$local_ghcr" "$ghcr_ctx"
           docker run --rm --network=none --tmpfs /offline --entrypoint /bin/sh \
             "$local_ghcr" -c '
               ryd-entrypoint --path=/offline/node --version &&

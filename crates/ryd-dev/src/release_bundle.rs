@@ -389,19 +389,19 @@ pub fn package(
         ("release-inputs.json", INPUTS.as_bytes()),
         (
             "build-containerd.sh",
-            include_bytes!("../../../container/wasip3/build-containerd.sh").as_slice(),
+            include_bytes!("../../ryd-container/wasip3/build-containerd.sh").as_slice(),
         ),
         (
             "containerd.patch",
-            include_bytes!("../../../container/wasip3/containerd.patch").as_slice(),
+            include_bytes!("../../ryd-container/wasip3/containerd.patch").as_slice(),
         ),
         (
             "build-wasip3.sh",
-            include_bytes!("../../../container/wasip3/build.sh").as_slice(),
+            include_bytes!("../../ryd-container/wasip3/build.sh").as_slice(),
         ),
         (
             "runwasi.patch",
-            include_bytes!("../../../container/wasip3/runwasi.patch").as_slice(),
+            include_bytes!("../../ryd-container/wasip3/runwasi.patch").as_slice(),
         ),
     ] {
         let source = staging.path().join(relative);
@@ -495,12 +495,12 @@ pub fn build_images(
         (
             AssetId::ImagePortainerAgent,
             "portainer-agent",
-            include_str!("../../../container/Dockerfile.addon"),
+            include_str!("../../ryd-container/Dockerfile.addon"),
         ),
         (
             AssetId::ImageD2k,
             "d2k",
-            include_str!("../../../container/Dockerfile.addon"),
+            include_str!("../../ryd-container/Dockerfile.addon"),
         ),
     ] {
         let source = sources

@@ -5,7 +5,7 @@
 //! ```
 //!
 //! The image defaults to `localhost/ryd:latest`. Build it with
-//! `container/dev-image.sh`. Every probe runs. The test fails with the full list.
+//! `crates/ryd-container/dev-image.sh`. Every probe runs. The test fails with the full list.
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
@@ -74,7 +74,7 @@ impl Cluster {
             .map_err(|err| format!("podman image inspect: {err}"))?;
         if !inspect.status.success() {
             return Err(format!(
-                "image {image} is missing; run container/dev-image.sh"
+                "image {image} is missing; run crates/ryd-container/dev-image.sh"
             ));
         }
         let name = format!("ryd-conformance-{}", std::process::id());
