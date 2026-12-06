@@ -112,18 +112,18 @@ runBinary("ryd", ["--version"]);
 
 ## Building and Publishing (Maintainers)
 
-From the `npm/` directory (or via `make -C npm <target>` from the repository root):
+From the `sdk/node/` directory (or via `make -C sdk/node <target>` from the repository root):
 
 ```sh
 # Run TypeScript typechecks and unit tests
-make -C npm check
+make -C sdk/node check
 
 # Stage binaries from a release artifact directory (fetches pinned oci-cri and compresses with UPX)
-make -C npm stage FROM_DIR=../release VERSION=0.1.1
+make -C sdk/node stage FROM_DIR=../../release VERSION=0.1.1
 
 # Dry-run or publish @ryd/amd64, @ryd/arm64, @ryd/aarch64, and @ryd/cli
-make -C npm publish-dry-run
-make -C npm publish
+make -C sdk/node publish-dry-run
+make -C sdk/node publish
 ```
 
 Tagged GitHub releases automatically assemble, verify, and publish all four packages with npm OIDC provenance (`npm publish --provenance`) via [`.github/workflows/release.yml`](https://github.com/heimsbru/ryd/blob/main/.github/workflows/release.yml).

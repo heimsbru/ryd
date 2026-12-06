@@ -1,12 +1,12 @@
 {
-  "name": "@ryd/arm64",
+  "name": "@ryd/amd64",
   "version": "0.1.0",
-  "description": "Linux arm64 native binaries for ryd and rydctl",
+  "description": "Linux x86_64 (amd64) native binaries for ryd and rydctl",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heimsbru/ryd.git",
-    "directory": "npm/packages/arm64"
+    "directory": "sdk/node/packages/amd64"
   },
   "homepage": "https://github.com/heimsbru/ryd#readme",
   "bugs": {
@@ -18,14 +18,14 @@
     "kubernetes",
     "k8s",
     "linux",
-    "arm64",
-    "aarch64"
+    "amd64",
+    "x86_64"
   ],
   "os": [
     "linux"
   ],
   "cpu": [
-    "arm64"
+    "x64"
   ],
   "main": "index.js",
   "files": [

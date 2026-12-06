@@ -6,7 +6,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heimsbru/ryd.git",
-    "directory": "npm"
+    "directory": "sdk/node"
   },
   "homepage": "https://github.com/heimsbru/ryd#readme",
   "bugs": {
