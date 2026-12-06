@@ -39,14 +39,18 @@ describe("@ryd/publisher-cli build & publish helper", () => {
   });
 
   test("pins oci-lib release URLs and SHA-256 digests", () => {
-    expect(OCI_LIB_VERSION).toBe("v0.1.15");
+    expect(OCI_LIB_VERSION).toBe("v0.1.20");
     expect(MAX_OCI_CRI_ARCHIVE_BYTES).toBe(64 * 1024 * 1024);
     expect(MAX_OCI_CRI_BINARY_BYTES).toBe(128 * 1024 * 1024);
     expect(ALLOWED_OCI_LIB_RELEASE_PREFIX).toBe(
       "https://github.com/heimsbru/oci-lib/releases/download/",
     );
-    expect(OCI_CRI_RELEASES.amd64.sha256).toHaveLength(64);
-    expect(OCI_CRI_RELEASES.arm64.sha256).toHaveLength(64);
+    expect(OCI_CRI_RELEASES.amd64.sha256).toBe(
+      "458486c1d4cc94e62b6fe23ff6a54b3841d8089533000e076a44372c58bdb7a6",
+    );
+    expect(OCI_CRI_RELEASES.arm64.sha256).toBe(
+      "de7e36ae86d73c9887f62e0943d7b6f905058297698d261215b178b625a1b81d",
+    );
 
     const tempRoot = mkdtempSync(join(tmpdir(), "ryd-sha256-check-"));
     try {
