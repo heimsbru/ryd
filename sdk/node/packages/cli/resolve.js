@@ -23,7 +23,7 @@ const READ_ONLY_FLAGS = new Set([
 
 /**
  * Mapping from `${process.platform}-${process.arch}` to candidate `@ryd/*` packages
- * and local workspace fallback directories under `npm/packages/`.
+ * and local workspace fallback directories under `sdk/node/packages/`.
  */
 export const PLATFORM_PACKAGES = Object.freeze({
   "linux-x64": Object.freeze({

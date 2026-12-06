@@ -288,9 +288,9 @@ jobs:
           export PATH="$bun_dir/bun-linux-x64:$PATH"
           chmod +x release/* || true
           tag="${GITHUB_REF#refs/tags/}"
-          bun run --cwd npm packages/publisher-cli/index.ts build \
+          bun run --cwd sdk/node packages/publisher-cli/index.ts build \
             --from-dir "$PWD/release" --version "$tag"
-          bun run --cwd npm packages/publisher-cli/index.ts publish \
+          bun run --cwd sdk/node packages/publisher-cli/index.ts publish \
             --version "$tag"
       - name: Publish the tag release
         env:
