@@ -9,9 +9,16 @@ NATIVE_LIBS = {
 Gem::Specification.new do |spec|
   sdk_version = ENV.fetch("SDK_VERSION", "").strip
   sdk_version = "0.1.0" if sdk_version.empty?
+  base_version = sdk_version.downcase.tr("-", ".")
+  gem_platform = ENV.fetch("RYD_GEM_PLATFORM", "").strip
 
   spec.name = "ryd-sdk"
-  spec.version = sdk_version.downcase.tr("-", ".")
+  spec.version = if gem_platform.empty?
+    base_version
+  else
+    platform_suffix = gem_platform.downcase.gsub(/[^0-9a-z]+/, ".")
+    "#{base_version}.#{platform_suffix}"
+  end
   spec.authors = ["ryd contributors"]
   spec.summary = "UniFFI-backed embedded Kubernetes cluster SDK for Ruby"
   spec.description = "Embeds an in-process Kubernetes control plane (or full OCI node) in Ruby applications via UniFFI and FFI."
@@ -26,7 +33,6 @@ Gem::Specification.new do |spec|
   }
 
   bundled_files = Dir["lib/**/*.rb"] + ["README.md"]
-  gem_platform = ENV.fetch("RYD_GEM_PLATFORM", "").strip
   unless gem_platform.empty?
     native_lib = NATIVE_LIBS.fetch(gem_platform) do
       raise ArgumentError, "Unsupported RYD_GEM_PLATFORM=#{gem_platform.inspect} (expected one of: #{NATIVE_LIBS.keys.join(', ')})"
