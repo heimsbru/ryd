@@ -54,7 +54,7 @@ make container-run
 
 `make image` builds a Linux musl binary on the host. To compile inside a container
 instead, use `make image-source`, which uses
-[Dockerfile.source](../container/Dockerfile.source). macOS can be used for source
+[Dockerfile.source](../crates/ryd-container/Dockerfile.source). macOS can be used for source
 builds and tests. For a local macOS VM development build, see below; ClusterIP
 Service routing still requires kube-proxy on a Linux node.
 
@@ -105,7 +105,7 @@ kubectl --kubeconfig=kubeconfig.yaml get pod,svc -n default oci-registry
 
 `rydctl wasm deploy` pushes WASI components to that registry as
 `oci-registry:5000/...`. Rebuild and apply steps for standalone registry work
-live under [container/wasip3/oci-registry](../container/wasip3/oci-registry/README.md).
+live under [crates/ryd-container/wasip3/oci-registry](../crates/ryd-container/wasip3/oci-registry/README.md).
 
 To stop and remove the container:
 

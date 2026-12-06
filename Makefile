@@ -8,7 +8,7 @@ IMAGE ?= localhost/ryd:latest
 CONTAINER_NAME ?= ryd
 CONTAINER_VOLUME ?= ryd-data
 KUBECONFIG_OUT ?= kubeconfig.yaml
-IGNOREFILE_FLAG := $(if $(findstring podman,$(CONTAINER_ENGINE)),--ignorefile container/.dockerignore,)
+IGNOREFILE_FLAG := $(if $(findstring podman,$(CONTAINER_ENGINE)),--ignorefile crates/ryd-container/.dockerignore,)
 MODULES_MOUNT := $(if $(wildcard /lib/modules),-v /lib/modules:/lib/modules:ro,)
 
 .PHONY: help build macos-release fmt fmt-check lint test test-doc policy deny check \
@@ -33,8 +33,8 @@ help:
 		"  clean          Remove build and dist artifacts" \
 		"" \
 		"Container targets:" \
-		"  image          Build runtime image from incremental host musl binary (container/dev-image.sh)" \
-		"  image-source   Compile ryd inside container and build runtime image (container/Dockerfile.source)" \
+		"  image          Build runtime image from incremental host musl binary (crates/ryd-container/dev-image.sh)" \
+		"  image-source   Compile ryd inside container and build runtime image (crates/ryd-container/Dockerfile.source)" \
 		"  container-run  Start privileged ryd container in the background" \
 		"  container-stop Stop and remove the running ryd container" \
 		"  kubeconfig     Write $(KUBECONFIG_OUT) from the running container" \
@@ -73,10 +73,10 @@ deny:
 check: fmt-check lint test test-doc policy deny
 
 image dev-image:
-	CONTAINER_ENGINE=$(CONTAINER_ENGINE) IMAGE=$(IMAGE) ./container/dev-image.sh
+	CONTAINER_ENGINE=$(CONTAINER_ENGINE) IMAGE=$(IMAGE) ./crates/ryd-container/dev-image.sh
 
 image-source:
-	$(CONTAINER_ENGINE) build $(IGNOREFILE_FLAG) -f container/Dockerfile.source -t $(IMAGE) .
+	$(CONTAINER_ENGINE) build $(IGNOREFILE_FLAG) -f crates/ryd-container/Dockerfile.source -t $(IMAGE) .
 
 container-run:
 	$(CONTAINER_ENGINE) run -d --privileged \

@@ -29,8 +29,8 @@ registers the matching RuntimeClass and bootstraps an in-cluster OCI registry
 Pod and Service (`oci-registry` in `default`). The registry image is embedded in
 the node binary and imported through CRI `oci-archive` ingestion, so a normal
 start does not pull from GHCR or require a manual `kubectl apply`. See
-[WASI 0.3 runtime](../container/wasip3/README.md) and
-[oci-registry](../container/wasip3/oci-registry/README.md).
+[WASI 0.3 runtime](../crates/ryd-container/wasip3/README.md) and
+[oci-registry](../crates/ryd-container/wasip3/oci-registry/README.md).
 
 In single-host mode, NodeSetter admission assigns workloads to the local node.
 The project does not include a general-purpose scheduler. Adding nodes alone

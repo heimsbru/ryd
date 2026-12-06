@@ -40,7 +40,7 @@ and bootstraps the embedded in-cluster OCI registry used by
 `rydctl wasm deploy`. Without that handler, WASI workloads and the registry
 bootstrap are skipped. Details are in
 [Architecture](architecture.md#workload-execution) and
-[WASI 0.3](../container/wasip3/README.md).
+[WASI 0.3](../crates/ryd-container/wasip3/README.md).
 
 ## Out of scope
 

@@ -219,7 +219,7 @@ over the offline bundle. Default online selection uses
 `ghcr.io/heimsbru/ryd:<version>`. Offline selection uses the verified archive's
 tag. Neither path requires a ryd executable or image.
 Tests use synthetic image archives and Engine fixtures. The release workflow also
-runs `container/verify-offline.sh` against a node with network access disabled.
+runs `crates/ryd-container/verify-offline.sh` against a node with network access disabled.
 
 `rydctl` is a separate management executable with checks and explicit lifecycle
 commands. The existing `ryd` startup parser, startup YAML and its

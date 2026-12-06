@@ -351,7 +351,7 @@ fn pinned_inputs_cover_every_runtime_and_workload_role_on_both_release_targets()
         .filter(|entry| entry.kind == Kind::Executable)
         .map(|entry| AssetLayout::default_relative_path(entry.id))
         .collect();
-    // These are built from the checksum-pinned sources in container/wasip3,
+    // These are built from the checksum-pinned sources in crates/ryd-container/wasip3,
     // then copied into the prepared assets by the release workflow.
     expected.remove("bin/containerd");
     expected.remove("bin/containerd-shim-runc-v2");

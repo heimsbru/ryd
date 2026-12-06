@@ -33,7 +33,7 @@ For request-driven startup and idle pod removal on a local node, see the
 
 ## Build
 
-Use the existing `container/dev-image.sh` or `make image-source` workflow.
+Use the existing `crates/ryd-container/dev-image.sh` or `make image-source` workflow.
 The first build compiles the shim in a Linux build stage; subsequent Ryd
 edits reuse that stage. No host Wasmtime or zwasm installation is needed.
 
@@ -46,7 +46,7 @@ compiler can compile a guest packaged as `/app.wasm` faster during pod startup.
 Native Linux offline releases build the same static executable for amd64 and
 arm64, include it in the checksummed installer bundle and link it into the runtime
 search path. The containerd executable, runc shim and ctr are built alongside it
-using `container/wasip3/Dockerfile`. Release bundles include the source build
+using `crates/ryd-container/wasip3/Dockerfile`. Release bundles include the source build
 scripts and patches as provenance; `release-inputs.json` describes downloaded
 assets, excluding these locally built executables.
 
@@ -71,12 +71,12 @@ its API server, build a real P3 component and import a `wasip3/wasm32` OCI image
 ```sh
 rustup target add --toolchain nightly-2026-10-12 wasm32-wasip3
 rustc +nightly-2026-10-12 --edition=2024 --target wasm32-wasip3 -O \
-  container/wasip3/probe.rs -o container/wasip3/probe.wasm
-cargo run --locked --manifest-path container/wasip3/fixtures/Cargo.toml -- image container/wasip3/probe.wasm container/wasip3/probe.tar
-podman cp container/wasip3/probe.tar ryd:/tmp/probe.tar
+  crates/ryd-container/wasip3/probe.rs -o crates/ryd-container/wasip3/probe.wasm
+cargo run --locked --manifest-path crates/ryd-container/wasip3/fixtures/Cargo.toml -- image crates/ryd-container/wasip3/probe.wasm crates/ryd-container/wasip3/probe.tar
+podman cp crates/ryd-container/wasip3/probe.tar ryd:/tmp/probe.tar
 podman exec ryd ctr --address /var/lib/ryd/containerd/state/containerd.sock \
   --namespace k8s.io images import --all-platforms --no-unpack /tmp/probe.tar
-kubectl apply -f container/wasip3/probe.yaml
+kubectl apply -f crates/ryd-container/wasip3/probe.yaml
 kubectl wait --for=jsonpath='{.status.phase}'=Succeeded pod/p3-probe --timeout=120s
 kubectl logs p3-probe
 ```
@@ -102,7 +102,7 @@ the native platform; WASI images are never relabeled as Linux.
 
 ## Wasm OCI registry
 
-`container/wasip3/oci-registry` is an OCI Distribution `/v2/` server as a
+`crates/ryd-container/wasip3/oci-registry` is an OCI Distribution `/v2/` server as a
 `wasi:cli/run` component (TCP + filesystem; no WIT, no custom host). When the CRI
 advertises `wasmtime`, cluster start embeds and bootstraps
 `localhost/ryd-oci-registry:dev` as Pod + Service automatically. Manual
@@ -112,7 +112,7 @@ rebuilds. See `oci-registry/README.md`.
 The macOS guest pulls `oci-registry:5000/...` by mapping that name to the registry pod IP (NAT DNS does not see Service names). `rydctl vm` enables insecure HTTP for `oci-registry` and private prefixes. `wasm deploy` defaults to a Job so an exiting command is Succeeded; use `--kind deployment` for a long-running server.
 
 ```sh
-cd container/wasip3/oci-registry
+cd crates/ryd-container/wasip3/oci-registry
 cargo run --release -- --bind 127.0.0.1:5000 --data /tmp/oci-reg
 # Wasm: cargo build --release --target wasm32-wasip3
 ```
@@ -121,15 +121,15 @@ For a disposable HTTP registry, run the in-tree server (same binary CI uses in p
 of `registry:2`) and publish fixtures with the Rust fixture CLI:
 
 ```sh
-cargo run --release --manifest-path container/wasip3/oci-registry/Cargo.toml \
+cargo run --release --manifest-path crates/ryd-container/wasip3/oci-registry/Cargo.toml \
   -- --bind 127.0.0.1:15000 --data /tmp/oci-reg
-cargo run --locked --manifest-path container/wasip3/fixtures/Cargo.toml -- registry probe.tar native.tar http://127.0.0.1:15000
+cargo run --locked --manifest-path crates/ryd-container/wasip3/fixtures/Cargo.toml -- registry probe.tar native.tar http://127.0.0.1:15000
 ```
 
 Configure that registry in containerd's `registry/HOST:PORT/hosts.toml`, then run:
 
 ```sh
-cargo run --locked --manifest-path container/wasip3/fixtures/Cargo.toml -- smoke HOST:PORT/p3-probe
+cargo run --locked --manifest-path crates/ryd-container/wasip3/fixtures/Cargo.toml -- smoke HOST:PORT/p3-probe
 ```
 
 This tests single and indexed WASI tags with `Always`, then alternates WASI,
@@ -201,7 +201,7 @@ The guest runner, `wasmtime.toml`, and CRI handler plumbing live only on branch
 | npm `OCI_LIB_VERSION` / publisher downloads | done on bump branch | `v0.1.15` tarballs ship `oci-wasip3` and `wasmtime.toml` |
 | macOS BusyBox guest (`cargo xtask guest oci-cri`) | yes | Rebuild after oci-lib release; do not ship an older guest archive |
 | Linux npm bundles (`@ryd/*`) | yes for optional bundled `oci-cri` | Same new oci-lib release |
-| Ryd offline Linux bundles | no oci-lib crate dependency | `containerd-shim-wasmtime-v1`, `ctr`, patched containerd built from this repo’s `container/wasip3/` scripts |
+| Ryd offline Linux bundles | no oci-lib crate dependency | `containerd-shim-wasmtime-v1`, `ctr`, patched containerd built from this repo’s `crates/ryd-container/wasip3/` scripts |
 | Runwasi / Wasmtime shim | self-contained | Pin + patch in `build.sh`; not a crates.io dependency |
 
 Do not add absolute-path `path =` dependencies in Cargo.toml for release; publish
